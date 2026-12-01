@@ -9,7 +9,7 @@ internal class Program
     {
         List<DayPuzzle> puzzles =
     [
-    new _01.Puzzle(),
+    new Day01.Puzzle(),
     ];
 
         GenerateLogDtos(puzzles);

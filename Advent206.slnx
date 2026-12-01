@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="01/01.csproj" Id="ce793226-c76d-4c61-a667-4262004ffc44" />
+  <Project Path="Day01/Day01.csproj" Id="ce793226-c76d-4c61-a667-4262004ffc44" />
   <Project Path="Common/Common.csproj" Id="bec5a78c-97f7-4884-a888-00fc387cfbf6" />
   <Project Path="Solver/Solver.csproj" Id="a5fd6cb8-f8e5-4e44-a8c9-b72397d4eb55" />
 </Solution>
