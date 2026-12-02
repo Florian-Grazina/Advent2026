@@ -9,7 +9,8 @@ internal class Program
     {
         List<DayPuzzle> puzzles =
     [
-    new Day01.Puzzle(),
+        new Day01.Puzzle(),
+        new Day02.Puzzle(),
     ];
 
         GenerateLogDtos(puzzles);
