@@ -1,11 +1,11 @@
 ﻿using Common;
-using System.Reflection.Metadata.Ecma335;
 
 namespace Day03
 {
     public class Puzzle : DayPuzzle
     {
-        private Dictionary<int, List<int>> treesPosition = []; // col index / trees y position
+        // 1277 too low
+        private int MaxGrid => _input.Length - 1;
 
         public override long SolvePart1()
         {
@@ -25,52 +25,6 @@ namespace Day03
             return result;
         }
 
-        public override long SolvePart2()
-        {
-            FillDico();
-            int result = 0;
-
-            for (int y = 0; y < _input.Length; y++)
-            {
-                for (int x = y + 1; x < _input.Length; x++)
-                    result += GetNumberOfRectangle(treesPosition[y], treesPosition[x]);
-            }
-
-            return result;
-        }
-
-        private void FillDico()
-        {
-            int nbOfCol = _input[0].Length;
-            for (int col = 0; col < nbOfCol; col++)
-                treesPosition[col] = new List<int>();
-
-            for (int y = 0; y < _input.Length; y++)
-            {
-                for (int x = 0; x < _input[y].Length; x++)
-                {
-                    if (_input[y][x] == '#')
-                        treesPosition[x].Add(y);
-                }
-            }
-        }
-
-        private int GetResultByNbOfInteresction(int nbOfInteresction)
-        {
-            int result = 0;
-
-            for (int i = 1; i <= nbOfInteresction; i++)
-                result += i - 1;
-
-            return result;
-        }
-
-        private int GetNumberOfRectangle(List<int> list1, List<int> list2)
-        {
-            int numberOfInteresction = list1.Intersect(list2).Count();
-            return GetResultByNbOfInteresction(numberOfInteresction);
-        }
-
         private int TryFindSquares(int startX, int startY)
         {
             int step = 1;
@@ -78,23 +32,85 @@ namespace Day03
 
             do
             {
-                try
-                {
-                    if (_input[startY][startX + step] == '#'
-                        && _input[startY + step][startX] == '#'
-                        && _input[startY + step][startX + step] == '#')
-                    {
-                        nbOfSquare ++;
-                    }
-                }
-                catch
-                {
+                if (startX + step > MaxGrid
+                    || startY + step > MaxGrid)
+                    break;
 
+                if (_input[startY][startX + step] == '#'
+                    && _input[startY + step][startX] == '#'
+                    && _input[startY + step][startX + step] == '#')
+                {
+                    nbOfSquare++;
                 }
                 step++;
             } while (startX + step < _input[0].Length);
 
             return nbOfSquare;
+        }
+
+        public override long SolvePart2()
+        {
+            int squareStep = 1;
+            int result = 0;
+
+            while (squareStep < 150)
+            {
+                List<Square> squaresToTest = CreateSquaresByNumberOfSteps(squareStep);
+
+                Parallel.ForEach(squaresToTest, TestSquareOnInput);
+
+                //foreach (Square square in squaresToTest)
+                //    TestSquareOnInput(square);
+
+                result += squaresToTest.Sum(s => s.Result);
+                squareStep++;
+            }
+
+            return result;
+        }
+
+        private void TestSquareOnInput(Square squareToTest)
+        {
+            Coords coords = squareToTest.Get4Points();
+
+            for (int y = 0; y < _input.Length; y++)
+            {
+                for (int x = 0; x < _input[0].Length; x++)
+                {
+                    if (TestCoordsOnInput(coords, x, y))
+                        squareToTest.Result++;
+                }
+            }
+        }
+
+        private bool TestCoordsOnInput(Coords coords, int x, int y)
+        {
+            var ok = coords.GetTuppleOfEachPoints(x, y);
+
+            foreach ((int, int) coord in ok)
+            {
+                if (coord.Item1 > MaxGrid
+                    || coord.Item2 > MaxGrid
+                    || coord.Item1 < 0
+                    || coord.Item2 < 0)
+                    return false;
+
+                if (_input[coord.Item1][coord.Item2] == '#')
+                    continue;
+                else
+                    return false;
+            }
+            return true;
+        }
+
+        private List<Square> CreateSquaresByNumberOfSteps(int numberOfSteps)
+        {
+            List<Square> result = [];
+
+            for (int i = numberOfSteps; i > 0; i--)
+                result.Add(new(i, numberOfSteps - i));
+
+            return result;
         }
     }
 }
