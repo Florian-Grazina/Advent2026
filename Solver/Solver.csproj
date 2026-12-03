@@ -11,6 +11,7 @@
     <ProjectReference Include="..\Common\Common.csproj" />
     <ProjectReference Include="..\Day01\Day01.csproj" />
     <ProjectReference Include="..\Day02\Day02.csproj" />
+    <ProjectReference Include="..\Day03\Day03.csproj" />
   </ItemGroup>
 
 </Project>
