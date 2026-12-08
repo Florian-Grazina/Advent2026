@@ -4,7 +4,7 @@ namespace Day01
 {
     public class Puzzle : DayPuzzle
     {
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
             var top3MostCommon = _input.GroupBy(x => x)
                             .OrderByDescending(x => x.Count())
@@ -14,7 +14,7 @@ namespace Day01
             return GetResult(top3MostCommon);
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
             var top3LeastCommon = _input.GroupBy(x => x)
                             .OrderBy(x => x.Count())

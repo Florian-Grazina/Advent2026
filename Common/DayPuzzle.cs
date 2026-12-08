@@ -10,8 +10,8 @@
         }
 
         protected string Day => GetType().Namespace ?? throw new Exception("no namespace");
-        public abstract long SolvePart1();
-        public abstract long SolvePart2();
+        public abstract object SolvePart1();
+        public abstract object SolvePart2();
 
         protected string[] GetInput()
         {

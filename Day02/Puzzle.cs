@@ -8,13 +8,13 @@ namespace Day02
         private readonly char[] waypointsP2 = ['r', 'v', 'b', 'g', 'y', 'o'];
         private int waypointsIndex = 1;
 
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
 
             return Solve(_input[0]);
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
             long result = 0;
 

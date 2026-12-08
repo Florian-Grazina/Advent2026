@@ -11,7 +11,7 @@ namespace Day07
         private int _maxX = 0;
         private int _maxY = 0;
 
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
             foreach (string line in _input)
             {
@@ -68,40 +68,41 @@ namespace Day07
                     _commands.Enqueue(cmd);
             }
 
-            Console.WriteLine(_points["SHOVEL"].Coords);
-            return 0;
+            return $"{_points["SHOVEL"].X},{_points["SHOVEL"].Y}";
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
-            char[,] map = new char[_maxX + 2, _maxY + 2];
+           
 
-            for (int y = 0; y < _maxY; y++)
-            {
-                for (int x = 0; x < _maxX; x++)
-                {
-                    map[x, y] = '.';
-                }
-            }
+            //char[,] map = new char[_maxX + 2, _maxY + 2];
 
-            foreach (Point point in _points.Values)
-            {
-                map[point.X, point.Y] = '#';
-            }
+            //for (int y = 0; y < _maxY; y++)
+            //{
+            //    for (int x = 0; x < _maxX; x++)
+            //    {
+            //        map[x, y] = '.';
+            //    }
+            //}
 
-            foreach(Point point in _points.Values)
-            {
-                char topLeft = map[point.X - 1, point.Y - 1];
-                char topRight = map[point.X + 1, point.Y - 1];
-                char botLeft = map[point.X - 1, point.Y + 1];
-                char botRight = map[point.X + 1, point.Y + 1];
+            //foreach (Point point in _points.Values)
+            //{
+            //    map[point.X, point.Y] = '#';
+            //}
 
-                if(topLeft == '#' &&
-                    topRight == '#' &&
-                    botLeft == '#' &&
-                    botRight == '#')
-                    Console.WriteLine();
-            }
+            //foreach(Point point in _points.Values)
+            //{
+            //    char topLeft = map[point.X - 1, point.Y - 1];
+            //    char topRight = map[point.X + 1, point.Y - 1];
+            //    char botLeft = map[point.X - 1, point.Y + 1];
+            //    char botRight = map[point.X + 1, point.Y + 1];
+
+            //    if(topLeft == '#' &&
+            //        topRight == '#' &&
+            //        botLeft == '#' &&
+            //        botRight == '#')
+            //        Console.WriteLine();
+            //}
             return 0;
         }
 

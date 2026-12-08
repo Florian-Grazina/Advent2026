@@ -6,7 +6,7 @@ namespace Day06
     {
         private Dictionary<int, Paul> pauls = [];
 
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
             CreateDico();
 
@@ -18,7 +18,7 @@ namespace Day06
             return pauls.First().Key;
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
             CreateDico();
 
@@ -26,7 +26,7 @@ namespace Day06
 
             PrintMap();
 
-            return 0;
+            return $"{pauls[2026].X + 20},{pauls[2026].Y + 26}";
         }
 
         private void CreateDico()

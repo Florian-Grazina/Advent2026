@@ -4,7 +4,7 @@ namespace Day04
 {
     public class Puzzle : DayPuzzle
     {
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
             int result = 0;
             //foreach (string line in _input)
@@ -17,7 +17,7 @@ namespace Day04
             return result;
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
             string line = string.Empty;
             foreach (string l in _input)

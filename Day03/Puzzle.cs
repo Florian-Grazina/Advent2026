@@ -7,7 +7,7 @@ namespace Day03
         // 1277 too low
         private int MaxGrid => _input.Length - 1;
 
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
             int result = 0;
 
@@ -48,7 +48,7 @@ namespace Day03
             return nbOfSquare;
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
             int squareStep = 1;
             int result = 0;
