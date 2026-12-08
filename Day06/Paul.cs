@@ -14,6 +14,9 @@ namespace Day06
 
         public Coords? Coords { get; set; }
 
+        public int X => Coords?.X ?? 0;
+        public int Y => Coords?.Y ?? 0;
+
         public Paul(int id)
         {
             Id = id;

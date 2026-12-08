@@ -10,12 +10,9 @@ namespace Day06
         {
             CreateDico();
 
-            Print();
-
             while (pauls.Count > 1)
             {
                 Shrink();
-                Print();
             }
 
             return pauls.First().Key;
@@ -26,6 +23,8 @@ namespace Day06
             CreateDico();
 
             SetCoordsToPauls();
+
+            PrintMap();
 
             return 0;
         }
@@ -63,14 +62,6 @@ namespace Day06
             }
         }
 
-        private void Print()
-        {
-            var ok = pauls.Values.OrderBy(x => x.NumberOfLinks).GroupBy(x => x.NumberOfLinks);
-
-            foreach (var o in ok)
-                Console.WriteLine($"{o.Key} links : " + o.Count());
-        }
-
         private void Shrink()
         {
             List<int> idToRemove = pauls
@@ -87,40 +78,92 @@ namespace Day06
 
         private void SetCoordsToPauls()
         {
+            // 0 - first - last
+            // 1 - first - last
+            // 2 - first - last
+            // 3 - first
+
             Coords startingCoords = new(0, 0);
 
-            Paul firstCorner = pauls.First(p => p.Value.NumberOfLinks == 2).Value;
+            Paul firstCorner = pauls
+                .Where(p => p.Value.NumberOfLinks == 2)
+                .Select(x => x.Value).ToArray()[2];
+
             firstCorner.Coords = startingCoords;
 
             Paul lastPieceSet = firstCorner.LinkedPauls.Values.First();
+            //Paul lastPieceSet = firstCorner.LinkedPauls.Values.Last();
             lastPieceSet.Coords = CoordsSetter.CreateNextCoord(firstCorner.Coords);
+
+            Paul beforeLastPieceSet = firstCorner;
+            Paul beforeBeforeLastPieceSet = firstCorner;
+            bool hasRotatedLastCheck = false;
 
             while (pauls.Any(p => p.Value.NumberOfLinksCoord > 0))
             {
-                IEnumerable<Paul> availablePaules = lastPieceSet.GetAvailablePaules();
+                List<Paul> availablePaules = lastPieceSet.GetAvailablePaules().ToList();
 
-                if (availablePaules.Count() == 1)
+                if (availablePaules.Count == 1)
                 {
                     CoordsSetter.Rotate();
+                    hasRotatedLastCheck = true;
                     Paul availablePaul = availablePaules.First();
                     availablePaul.Coords = CoordsSetter.CreateNextCoord(lastPieceSet.Coords);
+
+                    beforeBeforeLastPieceSet = beforeLastPieceSet;
+                    beforeLastPieceSet = lastPieceSet;
                     lastPieceSet = availablePaul;
                 }
+
                 else
                 {
-                    foreach(Paul paul in availablePaules)
+                    if (hasRotatedLastCheck)
+                    {
+                        foreach (Paul paul in beforeBeforeLastPieceSet.GetAvailablePaules())
+                            availablePaules.Remove(paul);
+                        hasRotatedLastCheck = false;
+                    }
+
+
+                    foreach (Paul paul in availablePaules)
                     {
                         if (paul.NumberOfLinksCoord > 2)
                             continue;
                         else
                         {
                             paul.Coords = CoordsSetter.CreateNextCoord(lastPieceSet.Coords);
+
+                            beforeBeforeLastPieceSet = beforeLastPieceSet;
+                            beforeLastPieceSet = lastPieceSet;
                             lastPieceSet = paul;
+
                             break;
                         }
                     }
                 }
             }
+        }
+
+        private void PrintMap()
+        {
+            int nbCol = (int)Math.Sqrt(pauls.Count);
+            int middle = nbCol / 2;
+            string[,] map = new string[nbCol, nbCol];
+
+            foreach (Paul paul in pauls.Values)
+            {
+                string toPrint = "#";
+                if (paul.Id is 1 or 2 or 3)
+                    toPrint = paul.Id.ToString();
+
+                //int newXFlipped = paul.X + ((middle - paul.X) * 2);
+                //paul.Coords!.X = newXFlipped;
+                map[paul.Y, paul.X] = toPrint;
+            }
+
+            MapHelper.PrintMap(map);
+
+            Paul paul2026 = pauls[2026];
         }
     }
 }
