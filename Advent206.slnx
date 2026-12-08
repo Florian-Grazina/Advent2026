@@ -4,6 +4,8 @@
   <Project Path="Day02/Day02.csproj" Id="2b151e17-2b33-49cc-9bb0-09a4a6366792" />
   <Project Path="Day03/Day03.csproj" Id="65b82491-2148-49bc-a654-79b8c62364b2" />
   <Project Path="Day04/Day04.csproj" Id="f5ec237d-8cfc-4127-94d0-e3be9fb4d2c7" />
+  <Project Path="Day06/Day06.csproj" Id="2feed52f-7921-45da-a3e9-bbb428596682" />
+  <Project Path="Day07/Day07.csproj" Id="e911da13-0953-4c42-8670-62532a7b4710" />
   <Project Path="Day05/Day05.csproj" Id="7ce851be-cb24-4152-8d51-ddf620f46b1e" />
   <Project Path="Solver/Solver.csproj" Id="a5fd6cb8-f8e5-4e44-a8c9-b72397d4eb55" />
 </Solution>
