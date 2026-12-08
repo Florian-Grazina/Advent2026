@@ -1,4 +1,5 @@
 ﻿using Common;
+using System.Buffers;
 
 namespace Day08
 {
@@ -13,7 +14,7 @@ namespace Day08
         {
             ParseInput();
 
-            long lengthRequiered = _passwordLength + _passwordStart + 2147483000;
+            long lengthRequiered = _passwordLength + _passwordStart;
 
             while (_seed.Length < lengthRequiered)
                 RunStep();

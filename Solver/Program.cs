@@ -16,7 +16,7 @@ internal class Program
         new Day05.Puzzle(),
         new Day06.Puzzle(),
         new Day07.Puzzle(),
-        //new Day08.Puzzle(),
+        new Day08.Puzzle(),
     ];
 
         GenerateLogDtos(puzzles);

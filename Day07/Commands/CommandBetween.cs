@@ -17,16 +17,16 @@ namespace Day07.Commands
         public override bool CanExecute(Dictionary<string, Point> points)
         {
             int numberOfKnownPoints = 0;
-            numberOfKnownPoints += points.ContainsKey(NewPointId) ? 1 : 0;
+            numberOfKnownPoints += points.ContainsKey(TargetPoint) ? 1 : 0;
             numberOfKnownPoints += points.ContainsKey(_pointId1) ? 1 : 0;
             numberOfKnownPoints += points.ContainsKey(_pointId2) ? 1 : 0;
 
-            return numberOfKnownPoints > 2;
+            return numberOfKnownPoints >= 2;
         }
 
         public override Point Execute(Dictionary<string, Point> points)
         {
-            if (!points.ContainsKey(NewPointId))
+            if (!points.ContainsKey(TargetPoint))
                 return FindTargetPoint(points);
 
             else
@@ -39,12 +39,20 @@ namespace Day07.Commands
             Coords point2 = points[_pointId2].Coords;
 
             Coords newCoords = new((point1.X + point2.X) / 2, (point1.Y + point2.Y) / 2);
-            return new(NewPointId, newCoords);
+            return new(TargetPoint, newCoords);
         }
 
         private Point FindPointsBasedOnTarger(Dictionary<string, Point> points)
         {
+            Point targetPoint = points[TargetPoint];
+            if (!points.TryGetValue(_pointId1, out Point? knownPoint))
+                knownPoint = points[_pointId2];
 
+            Coords newCoords = new(
+                targetPoint.X * 2 - knownPoint.X,
+                targetPoint.Y * 2 - knownPoint.Y);
+
+            return new Point(targetPoint.Id, newCoords);
         }
     }
 }

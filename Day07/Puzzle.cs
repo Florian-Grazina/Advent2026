@@ -59,10 +59,14 @@ namespace Day07
                 CommandBase cmd = _commands.Dequeue();
                 if (cmd.CanExecute(_points))
                 {
-                    Point point = cmd.Execute(_points);
-                    _points.Add(cmd.NewPointId, point);
+                    Point newPoint = cmd.Execute(_points);
 
-                    UpdateMax(point);
+                    if (_points.TryGetValue(newPoint.Id, out Point? oldPoint))
+                        continue;
+
+                    _points.Add(newPoint.Id, newPoint);
+
+                    UpdateMax(newPoint);
                 }
                 else
                     _commands.Enqueue(cmd);
@@ -73,46 +77,48 @@ namespace Day07
 
         public override object SolvePart2()
         {
-           
+            int tries = 0;
+            while (_commands.Count > 0 && !_points.ContainsKey("X"))
+            {
+                if (tries >= 2000)
+                {
+                    RegroupCommands();
+                    tries = 0;
+                }
 
-            //char[,] map = new char[_maxX + 2, _maxY + 2];
+                CommandBase cmd = _commands.Dequeue();
+                if (cmd.CanExecute(_points))
+                {
+                    Point newPoint = cmd.Execute(_points);
 
-            //for (int y = 0; y < _maxY; y++)
-            //{
-            //    for (int x = 0; x < _maxX; x++)
-            //    {
-            //        map[x, y] = '.';
-            //    }
-            //}
+                    if (_points.TryGetValue(newPoint.Id, out Point? oldPoint))
+                        continue;
 
-            //foreach (Point point in _points.Values)
-            //{
-            //    map[point.X, point.Y] = '#';
-            //}
+                    _points.Add(newPoint.Id, newPoint);
 
-            //foreach(Point point in _points.Values)
-            //{
-            //    char topLeft = map[point.X - 1, point.Y - 1];
-            //    char topRight = map[point.X + 1, point.Y - 1];
-            //    char botLeft = map[point.X - 1, point.Y + 1];
-            //    char botRight = map[point.X + 1, point.Y + 1];
+                    UpdateMax(newPoint);
+                }
+                else
+                    _commands.Enqueue(cmd);
 
-            //    if(topLeft == '#' &&
-            //        topRight == '#' &&
-            //        botLeft == '#' &&
-            //        botRight == '#')
-            //        Console.WriteLine();
-            //}
+                tries++;
+            }
+
             return 0;
         }
 
         private void UpdateMax(Point point)
         {
-            if(_maxX < point.X)
+            if (_maxX < point.X)
                 _maxX = point.X;
 
-            if(_maxY < point.Y)
+            if (_maxY < point.Y)
                 _maxY = point.Y;
+        }
+
+        private void RegroupCommands()
+        {
+
         }
     }
 }

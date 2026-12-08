@@ -10,7 +10,7 @@ namespace Day05
 
         private List<ButtonBase> _buttons = [];
 
-        public override long SolvePart1()
+        public override object SolvePart1()
         {
             _buttons = _input[0]
                 .Split(" ")
@@ -22,7 +22,7 @@ namespace Day05
             return _result.Sum(int.Parse);
         }
 
-        public override long SolvePart2()
+        public override object SolvePart2()
         {
             _result = [];
             _buttons = _input[0]
