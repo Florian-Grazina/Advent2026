@@ -7,5 +7,6 @@
   <Project Path="Day06/Day06.csproj" Id="2feed52f-7921-45da-a3e9-bbb428596682" />
   <Project Path="Day07/Day07.csproj" Id="e911da13-0953-4c42-8670-62532a7b4710" />
   <Project Path="Day08/Day08.csproj" Id="8893bc95-346c-44c4-85c1-4be2812fc8bd" />
+  <Project Path="Day05/Day05.csproj" Id="7ce851be-cb24-4152-8d51-ddf620f46b1e" />
   <Project Path="Solver/Solver.csproj" Id="a5fd6cb8-f8e5-4e44-a8c9-b72397d4eb55" />
 </Solution>
