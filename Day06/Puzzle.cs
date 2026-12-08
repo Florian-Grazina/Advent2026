@@ -161,8 +161,6 @@ namespace Day06
                 map[paul.Y, paul.X] = toPrint;
             }
 
-            MapHelper.PrintMap(map);
-
             Paul paul2026 = pauls[2026];
         }
     }
