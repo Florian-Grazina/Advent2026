@@ -2,6 +2,7 @@
 
 namespace Day07.Commands
 {
+    // A is +150,-70 from B
     internal class CommandRelative : CommandBase
     {
         private string _isPointId;
@@ -23,11 +24,29 @@ namespace Day07.Commands
 
         public override Point Execute(Dictionary<string, Point> points)
         {
+            if (points.ContainsKey(_fromPointId))
+                return FindIsPoint(points);
+
+            else
+                return FindFromPoint(points);
+        }
+
+        private Point FindIsPoint(Dictionary<string, Point> points)
+        {
             Point originalPoint = points[_fromPointId];
             Coords originalCoords = originalPoint.Coords;
 
             Coords newCoords = new(originalCoords.X + _offsetCoords.X, originalCoords.Y + _offsetCoords.Y);
-            return new(TargetPoint, newCoords);
+            return new(_isPointId, newCoords);
+        }
+
+        private Point FindFromPoint(Dictionary<string, Point> points)
+        {
+            Point originalPoint = points[_isPointId];
+            Coords originalCoords = originalPoint.Coords;
+
+            Coords newCoords = new(originalCoords.X - _offsetCoords.X, originalCoords.Y - _offsetCoords.Y);
+            return new(_fromPointId, newCoords);
         }
     }
 }
