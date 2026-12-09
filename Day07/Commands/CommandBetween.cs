@@ -1,15 +1,17 @@
-﻿
-using Common;
+﻿using Common;
 
 namespace Day07.Commands
 {
+    // A is between B and C
     internal class CommandBetween : CommandBase
     {
+        private string _originalPointId;
         private string _pointId1;
         private string _pointId2;
 
-        public CommandBetween(string targetPointId, string pointId1, string pointId2) : base(targetPointId)
+        public CommandBetween(string originalPointId, string pointId1, string pointId2)
         {
+            _originalPointId = originalPointId;
             _pointId1 = pointId1;
             _pointId2 = pointId2;
         }
@@ -17,7 +19,7 @@ namespace Day07.Commands
         public override bool CanExecute(Dictionary<string, Point> points)
         {
             int numberOfKnownPoints = 0;
-            numberOfKnownPoints += points.ContainsKey(TargetPoint) ? 1 : 0;
+            numberOfKnownPoints += points.ContainsKey(_originalPointId) ? 1 : 0;
             numberOfKnownPoints += points.ContainsKey(_pointId1) ? 1 : 0;
             numberOfKnownPoints += points.ContainsKey(_pointId2) ? 1 : 0;
 
@@ -26,25 +28,25 @@ namespace Day07.Commands
 
         public override Point Execute(Dictionary<string, Point> points)
         {
-            if (!points.ContainsKey(TargetPoint))
-                return FindTargetPoint(points);
+            if (!points.ContainsKey(_originalPointId))
+                return FindOriginalPointId(points); 
 
             else
                 return FindPointsBasedOnTarger(points);
         }
 
-        private Point FindTargetPoint(Dictionary<string, Point> points)
+        private Point FindOriginalPointId(Dictionary<string, Point> points)
         {
             Coords point1 = points[_pointId1].Coords;
             Coords point2 = points[_pointId2].Coords;
 
             Coords newCoords = new((point1.X + point2.X) / 2, (point1.Y + point2.Y) / 2);
-            return new(TargetPoint, newCoords);
+            return new(_originalPointId, newCoords);
         }
 
         private Point FindPointsBasedOnTarger(Dictionary<string, Point> points)
         {
-            Point targetPoint = points[TargetPoint];
+            Point targetPoint = points[_originalPointId];
             if (!points.TryGetValue(_pointId1, out Point? knownPoint))
                 knownPoint = points[_pointId2];
 

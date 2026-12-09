@@ -77,6 +77,7 @@ namespace Day07
 
         public override object SolvePart2()
         {
+
             int tries = 0;
             while (_commands.Count > 0 && !_points.ContainsKey("X"))
             {
@@ -105,6 +106,7 @@ namespace Day07
             }
 
             return 0;
+
         }
 
         private void UpdateMax(Point point)
