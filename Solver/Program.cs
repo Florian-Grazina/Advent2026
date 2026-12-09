@@ -9,14 +9,15 @@ internal class Program
     {
         List<DayPuzzle> puzzles =
     [
-        new Day01.Puzzle(),
-        new Day02.Puzzle(),
-        //new Day03.Puzzle(),
-        new Day04.Puzzle(),
-        new Day05.Puzzle(),
-        new Day06.Puzzle(),
-        new Day07.Puzzle(),
-        new Day08.Puzzle(),
+        //new Day01.Puzzle(),
+        //new Day02.Puzzle(),
+        ////new Day03.Puzzle(),
+        //new Day04.Puzzle(),
+        //new Day05.Puzzle(),
+        //new Day06.Puzzle(),
+        //new Day07.Puzzle(),
+        //new Day08.Puzzle(),
+        new Day09.Puzzle(),
     ];
 
         GenerateLogDtos(puzzles);
