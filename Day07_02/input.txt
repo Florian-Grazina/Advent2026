@@ -1,0 +1,4 @@
+A is +17,+1 from B
+C is +3,-2 from D
+B is at 12,4
+C is at 1,5
