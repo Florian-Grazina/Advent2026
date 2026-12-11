@@ -25,7 +25,7 @@ namespace Day09
             {
                 hasChanged = false;
 
-                foreach ((char c, Coords coords) item in MapHelper.GoThroughMap(_map))
+                foreach ((char c, Coords coords) item in MapHelper.GoThroughMapWithCoords(_map))
                 {
                     char c = item.c;
                     Coords coords = item.coords;
@@ -120,7 +120,7 @@ namespace Day09
         {
             long result = 0;
 
-            foreach ((char c, Coords coords) item in MapHelper.GoThroughMap(_map))
+            foreach ((char c, Coords coords) item in MapHelper.GoThroughMapWithCoords(_map))
             {
                 char c = item.c;
                 Coords coords = item.coords;

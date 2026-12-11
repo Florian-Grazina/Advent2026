@@ -16,7 +16,7 @@ namespace Day07_02
                 CalculGenerator.UpdatePoints(_calculs, _points);
                 foreach(Calcul calcul in _calculs.Where(c => c.MissingCoords.Count <= 1))
                 {
-                    KeyValuePair<string, Coords> newCoords = CalculSolver.CalculatePoint(calcul);
+                    //KeyValuePair<string, Coords> newCoords = CalculSolver.CalculatePoint(calcul);
                     _calculs.Remove(calcul);
                 }
             }
@@ -48,12 +48,12 @@ namespace Day07_02
                 else if (line.Contains("from"))
                 {
                     Calcul newCalcul = CalculGenerator.GenerateIsFromCalcul(line);
-                    _calculs.Enqueue(newCalcul);
+                    //_calculs.Enqueue(newCalcul);
                 }
                 else
                 {
                     Calcul newCalcul = CalculGenerator.GenerateBetweenCalcul(line);
-                    _calculs.Enqueue(newCalcul);
+                    //_calculs.Enqueue(newCalcul);
                 }
             }
         }

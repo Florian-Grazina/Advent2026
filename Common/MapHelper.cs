@@ -23,7 +23,7 @@ namespace Common
             }
         }
 
-        public static void PrintMap(char[,] map)
+        public static void PrintMap<T>(T[,] map)
         {
             for (int y = 0; y < map.GetLength(0); y++)
             {
@@ -67,6 +67,23 @@ namespace Common
             return map;
         }
 
+        public static T[,] GenerateMap<T>(string[] input, Func<char, Coords, T> build)
+        {
+            int yLengthRaw = input.Length;
+            int xLengthRaw = input[0].Length;
+
+            T[,] map = new T[yLengthRaw, xLengthRaw];
+
+            for (int y = 0; y < yLengthRaw; y++)
+            {
+                for (int x = 0; x < xLengthRaw; x++)
+                {
+                    map[y, x] = build(input[y][x], new Coords(x, y));
+                }
+            }
+            return map;
+        }
+
         public static Dictionary<MapDirection, T> GetNeighbours<T>(T[,] map, Coords coords)
         {
             Dictionary<MapDirection, T> result = [];
@@ -83,13 +100,24 @@ namespace Common
             return result;
         }
 
-        public static IEnumerable<(T, Coords)> GoThroughMap<T>(T[,] map)
+        public static IEnumerable<(T, Coords)> GoThroughMapWithCoords<T>(T[,] map)
         {
             for (int y = 0; y < map.GetLength(0); y++)
             {
                 for (int x = 0; x < map.GetLength(1); x++)
                 {
                     yield return (map[y, x], new(x, y));
+                }
+            }
+        }
+
+        public static IEnumerable<T> GoThroughMapWith<T>(T[,] map)
+        {
+            for (int y = 0; y < map.GetLength(0); y++)
+            {
+                for (int x = 0; x < map.GetLength(1); x++)
+                {
+                    yield return map[y, x];
                 }
             }
         }
